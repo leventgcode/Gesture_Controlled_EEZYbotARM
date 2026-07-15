@@ -8,7 +8,11 @@ This project transfers hand movements detected by a camera in real time to a rob
 
 ![Robotic Arm Photo 1](./image/robotarm.jpg)                                        ![Robotic Arm Photo 2](./image/robotarm2.jpg)
 
+## Project Video
 
+View the demo video directly on GitHub:
+
+[Demo Video](./video/gesture_control_robotic_arm.mp4)
 
 ---
 
@@ -137,11 +141,6 @@ Grip logic: if the tip of the index finger (landmark 8) is above the second join
 ├── main.ino            # Arduino - servo motor control
 └── README.md
 ```
-
-## Project Images
-
-
-
 
 
 
