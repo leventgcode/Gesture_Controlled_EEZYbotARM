@@ -6,9 +6,7 @@ This project transfers hand movements detected by a camera in real time to a rob
 
 ## Project Images
 
-![Robotic Arm Photo 1](image/robotarm.jpg)
-
-![Robotic Arm Photo 2](image/robotarm2.jpg)
+![Robotic Arm Photo 1](image/robotarm.jpg)                                            ![Robotic Arm Photo 2](image/robotarm2.jpg)
 
 ## Project Video
 
@@ -41,8 +39,6 @@ Camera → Python (OpenCV + MediaPipe) → Serial Communication → Arduino (C++
 ---
 
 ## Hardware Used
-
-![DroidCam Screenshot](image/doridcam.png) ![Robotic Arm Model](image/robotarm.png)
 
 | Component | Purpose |
 |---|---|
