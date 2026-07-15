@@ -6,13 +6,13 @@ This project transfers hand movements detected by a camera in real time to a rob
 
 ## Project Images
 
-![Robotic Arm Photo 1](./robotarm.jpg)
+![Robotic Arm Photo 1](./image/robotarm.jpg)
 
-![Robotic Arm Photo 2](./robotarm2.jpg)
+![Robotic Arm Photo 2](./image/robotarm2.jpg)
 
-![DroidCam Screenshot](./doridcam.png)
+![DroidCam Screenshot](./image/doridcam.png)
 
-![Robotic Arm Model](./robotarm.png)
+![Robotic Arm Model](./image/robotarm.png)
 
 ---
 
