@@ -35,8 +35,13 @@ Camera → Python (OpenCV + MediaPipe) → Serial Communication → Arduino (C++
 ---
 
 ## Hardware Used
-![DroidCam Screenshot](./image/doridcam.png)                             ![Robotic Arm Model](./image/robotarm.png)
 
+<table>
+  <tr>
+    <td><img src="./image/doridcam.png" alt="DroidCam Screenshot" width="320"></td>
+    <td><img src="./image/robotarm.png" alt="Robotic Arm Model" width="320"></td>
+  </tr>
+</table>
 
 | Component | Purpose |
 |---|---|
