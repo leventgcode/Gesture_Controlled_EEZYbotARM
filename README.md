@@ -1,11 +1,20 @@
 # Arduino-Based Gesture Tracking Robotic Arm
 
 This project transfers hand movements detected by a camera in real time to a robotic arm with an Arduino-based control system. Google’s MediaPipe library is used for hand tracking, Python for image processing, and Arduino (C++) for motor control.
+
 ---
-![Robotic Arm Photo 1](robotarm.jpg)                 ![Robotic Arm Photo 2](robotarm2.jpg)
 
+## Project Images
 
+![Robotic Arm Photo 1](./robotarm.jpg)
 
+![Robotic Arm Photo 2](./robotarm2.jpg)
+
+![DroidCam Screenshot](./doridcam.png)
+
+![Robotic Arm Model](./robotarm.png)
+
+---
 
 ### [MediaPipe Hand Tracking](https://google.github.io/mediapipe/solutions/hands)
 
@@ -40,9 +49,6 @@ Camera → Python (OpenCV + MediaPipe) → Serial Communication → Arduino (C++
 | 4-AA Battery Holder | External 6V power for servos |
 | Jumper Cables (M-M) | Connections between components |
 | DroidCam | Using phone camera as PC camera |
-
-![DroidCam Screenshot](doridcam.png)                                               ![Robotic Arm Model](robotarm.png)
-
 
 ## Software Used
 
