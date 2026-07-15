@@ -124,4 +124,14 @@ Grip logic: if the tip of the index finger (landmark 8) is above the second join
 └── README.md
 ```
 
+## Project Images
+
+![DroidCam Screenshot](doridcam.png)
+
+![Robotic Arm Model](robotarm.png)
+
+![Robotic Arm Photo 1](robotarm.jpg)
+
+![Robotic Arm Photo 2](robotarm2.jpg)
+
 ---
