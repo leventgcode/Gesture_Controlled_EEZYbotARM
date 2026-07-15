@@ -1,151 +1,127 @@
-# Arduino Tabanlı Hareket Takibi Özellikli Robotik Kol
+# Arduino-Based Gesture Tracking Robotic Arm
 
-Bu proje, bir kamera aracılığıyla el hareketlerini gerçek zamanlı olarak takip edip bu hareketleri bir robotik kola aktaran, Arduino tabanlı bir kontrol sistemidir. El takibi için Google'ın **MediaPipe** kütüphanesi, görüntü işleme için **Python** ve motor kontrolü için **Arduino (C++)** kullanılmıştır.
-
-Proje, İstanbul Aydın Üniversitesi Anadolu Bil Meslek Yüksekokulu Bilgisayar Programcılığı bölümü Ön Lisans / Dönem Projesi kapsamında geliştirilmiştir.
-
-**Hazırlayanlar:** Bahadır Can Yüksel, Levent Ganiyusufoğlu, Gökdeniz Varol
-**Danışman:** Dr. Öğr. Üyesi Hakan Burak Emekli
-
+This project transfers hand movements detected by a camera in real time to a robotic arm with an Arduino-based control system. Google’s MediaPipe library is used for hand tracking, Python for image processing, and Arduino (C++) for motor control.
 ---
 
 ### [MediaPipe Hand Tracking](https://google.github.io/mediapipe/solutions/hands)
 
 ### [EEZYbotARM](https://www.thingiverse.com/thing:1015238)
 
-Robot kol tasarımında EEZYbotARM modeli temel alınmış, parçalar 3D yazıcı ile üretilerek projeye özel hale getirilmiştir.
+The robotic arm design is based on the EEZYbotARM model, with parts produced by 3D printing and customized for the project.
 
 ---
 
-## Nasıl Çalışır?
+## How It Works
 
-1. Kameradan (webcam veya DroidCam ile telefon kamerası) alınan görüntü Python'da OpenCV ile işlenir.
-2. MediaPipe, eldeki 21 eklem noktasını tespit eder.
-3. Elin konumu (x, y, z) ve parmak açıklığı, 0–180° arası servo açılarına dönüştürülür.
-4. Hesaplanan açılar seri port (HC-05 Bluetooth Module / USB) üzerinden Arduino Uno'ya gönderilir.
-5. Arduino, gelen veriyi ayrıştırıp 4 adet SG90 servo motoru sürerek robot kolu hareket ettirir.
+1. Frames from the camera (webcam or phone camera via DroidCam) are processed in Python using OpenCV.
+2. MediaPipe detects 21 hand landmarks.
+3. The hand’s position (x, y, z) and finger openness are converted to servo angles between 0–180°.
+4. The calculated angles are sent to the Arduino Uno via serial port.
+5. Arduino parses the incoming data and drives four SG90 servo motors accordingly.
 
 ```
-Kamera → Python (OpenCV + MediaPipe) → Seri Haberleşme → Arduino (C++) → Servo Motorlar
+Camera → Python (OpenCV + MediaPipe) → Serial Communication → Arduino (C++) → Servo Motors
 ```
 
 ---
 
-## Kullanılan Donanımlar
+## Hardware Used
 
-| Bileşen | Görev |
+| Component | Purpose |
 |---|---|
-| Arduino UNO R3 | Ana mikrodenetleyici |
-| Arduino UNO R3 Proto Shield Kit | Devre düzeni ve bağlantı |
-| HC-05 Bluetooth Module | Kablosuz seri veri iletimi |
-| SG90 Servo Motor (x4) | Eklem hareketleri ve kavrama |
-| 1000 µF 25V Kondansatör | Gerilim dalgalanmalarını dengeleme |
-| 4'lü AA Pil Yuvası | Servo motorlar için harici 6V güç |
-| Jumper Kablo (E-E) | Bileşenler arası bağlantı |
-| DroidCam | Telefon kamerasını PC kamerası olarak kullanma |
+| Arduino UNO R3 | Main microcontroller |
+| Arduino UNO R3 Proto Shield Kit | Circuit layout and connections |
+| SG90 Servo Motor (x4) | Joint movement and grip |
+| 1000 µF 25V Capacitor | Stabilize voltage fluctuations |
+| 4-AA Battery Holder | External 6V power for servos |
+| Jumper Cables (M-M) | Connections between components |
+| DroidCam | Using phone camera as PC camera |
 
-## Kullanılan Yazılımlar
+## Software Used
 
-- **Python** — Görüntü işleme ve hareket takibi (OpenCV, MediaPipe, PySerial)
-- **C++** — Arduino IDE üzerinden mikrodenetleyici programlama (Servo.h)
+- **Python** — Image processing and motion tracking (OpenCV, MediaPipe, PySerial)
+- **C++** — Microcontroller programming via Arduino IDE (Servo.h)
 
 ---
 
-## Kurulum ve Kullanım
+## Installation and Usage
 
-### 1. Devre Bağlantısı
+### 1. Circuit Connections
 
-Servo motorların sinyal hatlarını Arduino'nun PWM destekli dijital pinlerine bağlayın:
+Connect the servo signal lines to the Arduino digital pins with PWM support:
 
 ```
-s1 (Z - sağ/sol)   → Pin 3
-s2 (Y - yukarı/aşağı) → Pin 5
-s3 (X - ileri/geri)   → Pin 6
-s4 (Grip - tutucu)    → Pin 9
+s1 (Z - left/right)   → Pin 3
+s2 (Y - up/down)      → Pin 5
+s3 (X - forward/back) → Pin 6
+s4 (Grip - gripper)   → Pin 9
 ```
 
-HC-05 Bluetooth modülünü proto shield üzerindeki breadboard'a yerleştirin ve tüm bileşenler için ortak toprak (GND) bağlantısı yapın.
+Place the HC-05 Bluetooth module on the proto shield breadboard, and make a common ground (GND) connection for all components.
 
-### 2. Arduino Kodunu Yükleme
+### 2. Upload the Arduino Code
 
-`sketch_apr22a.ino` dosyasını Arduino IDE ile açıp karta yükleyin. Kod, seri porttan gelen `z,y,x,grip` formatındaki veriyi ayrıştırarak servo motorlara iletir.
+Open `main.ino` in the Arduino IDE and upload it to the board. The code parses serial data in the `z,y,x,grip` format and sends it to the servos.
 
 ```cpp
 Serial.begin(9600);
 ```
 
-> **Not:** Kod yüklerken HC-05 modülünün TX/RX pinlerini geçici olarak çıkarmanız, yükleme hatalarını önler.
+### 3. Prepare the Python Environment
 
-### 3. Python Ortamını Hazırlama
-
-Gerekli kütüphaneleri kurun:
+Install required libraries:
 
 ```bash
 pip install opencv-python mediapipe pyserial
 ```
 
-### 4. Kamera Kaynağını Ayarlama
+### 4. Set the Camera Source
 
-`robot_kol_guncel.py` içinde kamerayı seçin:
+Select the camera in `gesture_control.py`:
 
 ```python
-cap = cv2.VideoCapture(0)  # dahili/harici webcam
+cap = cv2.VideoCapture(0)  # internal/external webcam
 ```
 
-DroidCam kullanılacaksa telefon ile bilgisayarın aynı ağda olduğundan emin olun ve DroidCam istemcisinden gelen IP/port bilgisini kullanın.
+If using DroidCam, ensure your phone and PC are on the same network and use the IP/port provided by the DroidCam client.
 
-### 5. Bağlantı Noktasını (COM Port) Ayarlama
+### 5. Configure the Port (COM Port)
 
-Kendi sisteminizdeki Arduino'nun bağlı olduğu portu girin:
+Enter the port where your Arduino is connected:
 
 ```python
 arduino = serial.Serial('COM7', 9600)
 ```
 
-### 6. Çalıştırma
+### 6. Run
 
 ```bash
-python robot_kol_guncel.py
+python gesture_control.py
 ```
 
-Program çalışırken kamera penceresinde el iskeleti çizilir. **ESC** tuşuna basıldığında kamera ve seri bağlantı güvenli şekilde kapatılır.
+While the program runs, the camera window draws the hand skeleton. Press **ESC** to safely close the camera and serial connection.
 
 ---
 
-## Koordinat – Motor Açısı Dönüşümü
+## Coordinate → Motor Angle Mapping
 
-| Eksen | Kaynak Veri | Kontrol Ettiği Hareket |
+| Axis | Source Data | Controlled Movement |
 |---|---|---|
-| Z | El merkezinin yatay konumu (x) | Taban dönüşü (sağ/sol) |
-| Y | El merkezinin dikey konumu (y) | Kolun yukarı/aşağı hareketi |
-| X | MediaPipe derinlik verisi (z) | Kolun ileri/geri uzanması |
-| Grip | İşaret parmağının açık/kapalı durumu | Tutucunun açılıp kapanması |
+| Z | Hand center horizontal position (x) | Base rotation (left/right) |
+| Y | Hand center vertical position (y) | Arm up/down movement |
+| X | MediaPipe depth data (z) | Arm forward/back reach |
+| Grip | Open/closed state of the index finger | Gripper open/close |
 
-Kavrama mantığı: işaret parmağı ucu (landmark 8), ikinci eklemin (landmark 6) üzerindeyse parmak "açık" kabul edilir ve tutucu açılır; aksi halde tutucu kapanır.
+Grip logic: if the tip of the index finger (landmark 8) is above the second joint (landmark 6), the finger is considered "open" and the gripper opens; otherwise, the gripper closes.
 
 ---
 
-## Proje Dosyaları
+## Project Files
 
 ```
-├── robot_kol_guncel.py   # Python - hareket takibi ve seri iletişim
-├── sketch_apr22a.ino     # Arduino - servo motor kontrolü
+├── gesture_control.py   # Python - motion tracking and serial communication
+├── main.ino            # Arduino - servo motor control
 └── README.md
 ```
 
 ---
-
-## Geliştirilebilir Noktalar
-
-- İki elin aynı anda takip edilerek çift kollu kontrol sağlanması
-- Yumuşak geçiş (smoothing) algoritması ile ani servo sıçramalarının azaltılması
-- Bluetooth yerine Wi-Fi/ESP32 tabanlı kablosuz kontrol
-- Ters kinematik (inverse kinematics) ile daha doğal kol hareketleri
-
----
-
-## Kaynakça / Referanslar
-
-- [MediaPipe Hands](https://google.github.io/mediapipe/solutions/hands)
-- [EEZYbotARM](https://www.thingiverse.com/thing:1015238)
-- [DroidCam](https://www.dev47apps.com/)

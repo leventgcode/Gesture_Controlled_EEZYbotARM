@@ -1,8 +1,8 @@
 #include <Servo.h>
 
-Servo s1; // Z - sağ sol
-Servo s2; // Y - yukarı aşağı
-Servo s3; // X - kol
+Servo s1; // Z - left/right
+Servo s2; // Y - up/down
+Servo s3; // X - arm
 Servo s4; // grip
 
 int z = 90;
